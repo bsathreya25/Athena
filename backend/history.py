@@ -320,3 +320,114 @@ def save_vehicle_reading(data, result):
             ))
 
     return True
+
+# ==================================================
+# 7. HISTORICAL TELEMETRY RETRIEVAL
+# ==================================================
+
+def load_vehicle_history(asset_id, limit=100):
+    """
+    Retrieve the most recent valid telemetry readings for one vehicle.
+
+    Invalid records are skipped before applying the record limit.
+    Results are returned in chronological UTC order.
+    """
+
+    if not isinstance(asset_id, str) or not asset_id.strip():
+        raise ValueError("A valid asset_id is required.")
+
+    if (
+        isinstance(limit, bool)
+        or not isinstance(limit, int)
+        or limit < 1
+    ):
+        raise ValueError("limit must be a positive integer.")
+
+    asset_id = asset_id.strip()
+
+    with get_connection() as connection:
+        cursor = connection.cursor()
+
+        cursor.execute("""
+            SELECT
+                id,
+                asset_id,
+                timestamp,
+                health_score,
+                status,
+                telemetry_json
+            FROM vehicle_readings
+            WHERE asset_id = ?
+        """, (asset_id,))
+
+        rows = cursor.fetchall()
+
+    valid_readings = []
+    skipped_records = 0
+
+    for row in rows:
+
+        (
+            reading_id,
+            stored_asset_id,
+            timestamp,
+            health_score,
+            status,
+            telemetry_json
+        ) = row
+
+        try:
+            telemetry = json.loads(telemetry_json)
+
+            if not isinstance(telemetry, dict):
+                raise ValueError("Telemetry is not a JSON object.")
+
+            if not isinstance(timestamp, str) or not timestamp.strip():
+                raise ValueError("Timestamp is missing.")
+
+            parsed_timestamp = datetime.fromisoformat(
+                timestamp.strip().replace("Z", "+00:00")
+            )
+
+            if parsed_timestamp.tzinfo is None:
+                raise ValueError("Timestamp is timezone-naive.")
+
+            utc_timestamp = parsed_timestamp.astimezone(timezone.utc)
+
+            valid_readings.append((
+                utc_timestamp,
+                reading_id,
+                {
+                    "reading_id": reading_id,
+                    "asset_id": stored_asset_id,
+                    "timestamp": parsed_timestamp.isoformat(),
+                    "health_score": health_score,
+                    "status": status,
+                    "telemetry": telemetry
+                }
+            ))
+
+        except (
+            json.JSONDecodeError,
+            TypeError,
+            ValueError,
+            OverflowError
+        ):
+            skipped_records += 1
+
+    # Sort valid records first, then apply the limit.
+    valid_readings.sort(
+        key=lambda item: (item[0], item[1])
+    )
+
+    selected_readings = valid_readings[-limit:]
+
+    if skipped_records:
+        print(
+            f"HISTORY WARNING: Skipped {skipped_records} "
+            f"invalid records for {asset_id}."
+        )
+
+    return [
+        item[2] for item in selected_readings
+    ]

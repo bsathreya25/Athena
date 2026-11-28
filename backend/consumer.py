@@ -1,4 +1,4 @@
-import json
+﻿import json
 import os
 from pathlib import Path
 
@@ -10,11 +10,8 @@ from history import (
     save_vehicle_reading,
     load_active_states
 )
+from intelligence_adapter import process_persisted_reading
 
-
-# ==================================================
-# 1. CONFIGURATION
-# ==================================================
 
 TOPIC = "athena_telemetry"
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -22,10 +19,6 @@ ENV_FILE = PROJECT_ROOT / ".env"
 
 vehicle_states = {}
 
-
-# ==================================================
-# 2. LOAD ENVIRONMENT VARIABLES
-# ==================================================
 
 def load_environment():
 
@@ -48,7 +41,6 @@ def load_environment():
             continue
 
         key, value = line.split("=", 1)
-
         key = key.strip()
         value = value.strip()
 
@@ -64,10 +56,6 @@ def load_environment():
 
         os.environ.setdefault(key, value)
 
-
-# ==================================================
-# 3. KAFKA CONFIGURATION
-# ==================================================
 
 def build_kafka_config():
 
@@ -107,9 +95,59 @@ def build_kafka_config():
     }
 
 
-# ==================================================
-# 4. PROCESS TELEMETRY
-# ==================================================
+def run_intelligence_adapter(data, health_result):
+
+    try:
+
+        adapter_result = process_persisted_reading(
+            data,
+            health_result
+        )
+
+        print("\n--- ATHENA INTELLIGENCE ADAPTER ---")
+        print(
+            "Adapter status:",
+            adapter_result.get("status", "UNKNOWN")
+        )
+        print(
+            "Persistence verified:",
+            adapter_result.get("persisted", False)
+        )
+        print(
+            "Sensor mapping:",
+            adapter_result.get("sensor_mapping", {})
+        )
+        print(
+            "Module statuses:",
+            adapter_result.get("modules", {})
+        )
+
+        errors = list(adapter_result.get("errors", []))
+
+        if adapter_result.get("error"):
+            errors.append(adapter_result["error"])
+
+        for error in errors:
+            print(f"[ADAPTER ERROR] {error}")
+
+        print("--- ADAPTER PROCESSING COMPLETE ---\n")
+
+        return adapter_result
+
+    except Exception as error:
+
+        print("\nINTELLIGENCE ADAPTER FAILED")
+        print(f"Reason: {error}")
+        print(
+            "Original telemetry persistence remains successful."
+        )
+
+        return {
+            "status": "FAILED",
+            "persisted": True,
+            "errors": [str(error)]
+        }
+
 
 def analyse_record(data):
 
@@ -167,12 +205,10 @@ def analyse_record(data):
 
     print("=" * 60)
 
+    run_intelligence_adapter(data, result)
+
     return True
 
-
-# ==================================================
-# 5. KAFKA CONSUMER
-# ==================================================
 
 def main():
 
@@ -189,6 +225,7 @@ def main():
     print("\nATHENA VEHICLE HEALTH ENGINE STARTED")
     print(f"Listening to Kafka topic: {TOPIC}")
     print(f"Restored vehicle states: {len(vehicle_states)}")
+    print("Intelligence adapter integration: ENABLED")
     print("Waiting for vehicle telemetry...\n")
 
     try:
@@ -254,10 +291,6 @@ def main():
         consumer.close()
         print("Kafka consumer closed.")
 
-
-# ==================================================
-# 6. ENTRY POINT
-# ==================================================
 
 if __name__ == "__main__":
     main()
