@@ -1,0 +1,15 @@
+{
+    "vehicle_id": "VH-001",
+    "timestamp": "2026-11-28T16:00:00Z",
+    "source": "ATHENA_SIMULATOR",
+    "telemetry": {
+        "engine_temperature_c": 88.5,
+        "engine_rpm": 1450,
+        "battery_voltage_v": 12.6,
+        "vehicle_speed_kmh": 62
+    },
+    "location": {
+        "latitude": 12.9716,
+        "longitude": 77.5946
+    }
+}

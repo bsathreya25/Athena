@@ -1,0 +1,17 @@
+{
+    "vehicle_id": "VH-001",
+    "overall_health": "NORMAL",
+    "summary": {
+        "report_timestamp": "2026-11-28T14:37:53.443084+00:00",
+        "current_alert_count": 0,
+        "critical_alerts": 0,
+        "warning_alerts": 0,
+        "info_alerts": 0,
+        "open_alerts": 0,
+        "resolved_alerts": 0,
+        "total_alerts_in_history": 0,
+        "alert_manager_status": "OPERATIONAL"
+    },
+    "managed_alerts": [],
+    "alert_history": []
+}

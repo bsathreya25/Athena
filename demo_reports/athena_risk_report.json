@@ -1,0 +1,65 @@
+{
+    "report_id": "ATHENA-RISK-20261128143754",
+    "generated_at": "2026-11-28T14:37:54.335524+00:00",
+    "vehicle_id": "VH-001",
+    "risk_assessment": {
+        "risk_score": 40,
+        "risk_level": "MODERATE",
+        "description": "Some indicators require attention. Continue monitoring vehicle telemetry.",
+        "method": "RULE_BASED_DEMO_ESTIMATION",
+        "is_validated_prediction": false,
+        "risk_breakdown": {
+            "base_points": 10,
+            "health_points": 0,
+            "sensor_points": 0,
+            "critical_alert_points": 0,
+            "warning_alert_points": 0,
+            "trend_points": 30
+        }
+    },
+    "vehicle_summary": {
+        "health_score": 100.0,
+        "health_classification": "HEALTHY",
+        "sensor_health": "NORMAL",
+        "current_alerts": 0,
+        "critical_alerts": 0,
+        "warning_alerts": 0,
+        "info_alerts": 0,
+        "trends_detected": 2
+    },
+    "risk_reasons": [
+        "Vehicle health score is within the healthy range.",
+        "No current managed alerts are active.",
+        "2 historical trend(s) require monitoring."
+    ],
+    "detected_trends": [
+        {
+            "sensor": "engine_temperature",
+            "direction": "RISING",
+            "status": "TREND_DETECTED",
+            "change": 4.0,
+            "message": "A consistent rising trend was detected.",
+            "recommendation": "Review the temperature trend and operating conditions."
+        },
+        {
+            "sensor": "battery_voltage",
+            "direction": "FALLING",
+            "status": "TREND_DETECTED",
+            "change": -0.25,
+            "message": "A consistent falling trend was detected.",
+            "recommendation": "Review the voltage trend and consider further inspection."
+        }
+    ],
+    "recommendations": [
+        "Review the engine temperature trend and operating conditions.",
+        "Review the battery voltage trend and consider further assessment."
+    ],
+    "data_quality": {
+        "status": "VALIDATED",
+        "reports_checked": 5,
+        "vehicle_ids_consistent": true,
+        "trend_count_consistent": true,
+        "alert_counts_consistent": true
+    },
+    "disclaimer": "This is an illustrative rule-based risk estimate generated from demo telemetry. It is not a validated prediction of vehicle failure and should not replace professional inspection or manufacturer guidance."
+}

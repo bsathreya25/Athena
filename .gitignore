@@ -248,3 +248,12 @@ backups/
 
 # ATHENA: TEMPORARY FILES
 *.tmp
+/backend/alert_history.json
+/backend/alert_management_report.json
+/backend/athena_analysis.json
+/backend/athena_dashboard_data.json
+/backend/athena_master_report.json
+/backend/athena_quality_report.json
+/backend/athena_risk_report.json
+/backend/health_score_report.json
+/backend/trend_analysis_report.json

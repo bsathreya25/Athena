@@ -1,0 +1,21 @@
+{
+    "vehicle_id": "VH-001",
+    "analysis_timestamp": "2026-11-28T14:37:53.183130+00:00",
+    "overall_health": "NORMAL",
+    "sensor_analysis": {
+        "engine_temperature": {
+            "status": "NORMAL",
+            "message": "Engine temperature is within demo limits."
+        },
+        "engine_rpm": {
+            "status": "MONITORED",
+            "message": "RPM reading received successfully."
+        },
+        "battery_voltage": {
+            "status": "NORMAL",
+            "message": "Battery voltage is within demo limits."
+        }
+    },
+    "alerts": [],
+    "source": "ATHENA_INTELLIGENCE_ENGINE"
+}

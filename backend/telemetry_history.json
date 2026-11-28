@@ -1,0 +1,41 @@
+{
+    "vehicle_id": "VH-001",
+    "source": "ATHENA_SIMULATED_HISTORY",
+    "readings": [{
+            "timestamp": "2026-11-28T12:00:00Z",
+            "engine_temperature_c": 88.0,
+            "engine_rpm": 1400,
+            "battery_voltage_v": 12.60
+        },
+        {
+            "timestamp": "2026-11-28T12:01:00Z",
+            "engine_temperature_c": 88.7,
+            "engine_rpm": 1450,
+            "battery_voltage_v": 12.55
+        },
+        {
+            "timestamp": "2026-11-28T12:02:00Z",
+            "engine_temperature_c": 89.4,
+            "engine_rpm": 1500,
+            "battery_voltage_v": 12.50
+        },
+        {
+            "timestamp": "2026-11-28T12:03:00Z",
+            "engine_temperature_c": 90.2,
+            "engine_rpm": 1470,
+            "battery_voltage_v": 12.45
+        },
+        {
+            "timestamp": "2026-11-28T12:04:00Z",
+            "engine_temperature_c": 91.0,
+            "engine_rpm": 1430,
+            "battery_voltage_v": 12.40
+        },
+        {
+            "timestamp": "2026-11-28T12:05:00Z",
+            "engine_temperature_c": 92.0,
+            "engine_rpm": 1450,
+            "battery_voltage_v": 12.35
+        }
+    ]
+}

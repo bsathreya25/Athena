@@ -1,0 +1,417 @@
+{
+    "vehicle_id": "VH-001",
+    "summary": {
+        "system_status": "ATTENTION",
+        "system_status_message": "No active alerts, but 2 sensor trend(s) require monitoring.",
+        "health_score": 100,
+        "health_classification": "HEALTHY",
+        "risk_score": 40,
+        "risk_level": "MODERATE",
+        "current_alerts": 0,
+        "critical_alerts": 0,
+        "warning_alerts": 0,
+        "trends_detected": 2
+    },
+    "sensors": {
+        "engine_temperature": {
+            "status": "NORMAL",
+            "message": "Engine temperature is within demo limits."
+        },
+        "engine_rpm": {
+            "status": "MONITORED",
+            "message": "RPM reading received successfully."
+        },
+        "battery_voltage": {
+            "status": "NORMAL",
+            "message": "Battery voltage is within demo limits."
+        }
+    },
+    "trends": {
+        "engine_temperature_c": {
+            "sensor": "engine_temperature",
+            "unit": "°C",
+            "first_reading": 88.0,
+            "last_reading": 92.0,
+            "net_change": 4.0,
+            "average_change_per_reading": 0.8,
+            "direction": "RISING",
+            "status": "TREND_DETECTED",
+            "trend_detected": true,
+            "message": "A consistent rising trend was detected.",
+            "recommendation": "Review the temperature trend and operating conditions."
+        },
+        "battery_voltage_v": {
+            "sensor": "battery_voltage",
+            "unit": "V",
+            "first_reading": 12.6,
+            "last_reading": 12.35,
+            "net_change": -0.25,
+            "average_change_per_reading": -0.05,
+            "direction": "FALLING",
+            "status": "TREND_DETECTED",
+            "trend_detected": true,
+            "message": "A consistent falling trend was detected.",
+            "recommendation": "Review the voltage trend and consider further inspection."
+        },
+        "engine_rpm": {
+            "sensor": "engine_rpm",
+            "unit": "RPM",
+            "first_reading": 1400.0,
+            "last_reading": 1450.0,
+            "net_change": 50.0,
+            "average_change_per_reading": 10.0,
+            "direction": "FLUCTUATING",
+            "status": "FLUCTUATING",
+            "trend_detected": false,
+            "message": "Readings changed in different directions during the observation period.",
+            "recommendation": "Continue monitoring the readings."
+        }
+    },
+    "recommendations": [
+        "Review the temperature trend and operating conditions.",
+        "Review the voltage trend and consider further inspection."
+    ],
+    "reports": {
+        "telemetry": {
+            "vehicle_id": "VH-001",
+            "analysis_timestamp": "2026-11-28T14:37:53.183130+00:00",
+            "overall_health": "NORMAL",
+            "sensor_analysis": {
+                "engine_temperature": {
+                    "status": "NORMAL",
+                    "message": "Engine temperature is within demo limits."
+                },
+                "engine_rpm": {
+                    "status": "MONITORED",
+                    "message": "RPM reading received successfully."
+                },
+                "battery_voltage": {
+                    "status": "NORMAL",
+                    "message": "Battery voltage is within demo limits."
+                }
+            },
+            "alerts": [],
+            "source": "ATHENA_INTELLIGENCE_ENGINE"
+        },
+        "alerts": {
+            "vehicle_id": "VH-001",
+            "overall_health": "NORMAL",
+            "summary": {
+                "report_timestamp": "2026-11-28T14:37:53.443084+00:00",
+                "current_alert_count": 0,
+                "critical_alerts": 0,
+                "warning_alerts": 0,
+                "info_alerts": 0,
+                "open_alerts": 0,
+                "resolved_alerts": 0,
+                "total_alerts_in_history": 0,
+                "alert_manager_status": "OPERATIONAL"
+            },
+            "managed_alerts": [],
+            "alert_history": []
+        },
+        "health": {
+            "vehicle_id": "VH-001",
+            "report_timestamp": "2026-11-28T14:37:53.658890+00:00",
+            "health_score": 100,
+            "maximum_score": 100,
+            "health_classification": "HEALTHY",
+            "health_description": "Scored readings are within demo limits.",
+            "scored_sensor_count": 2,
+            "scored_sensors": [
+                "engine_temperature",
+                "battery_voltage"
+            ],
+            "unscored_sensor_count": 1,
+            "unscored_sensors": [
+                "engine_rpm"
+            ],
+            "score_deductions": [],
+            "sensor_statuses": {
+                "engine_temperature": {
+                    "status": "NORMAL",
+                    "message": "Engine temperature is within demo limits."
+                },
+                "engine_rpm": {
+                    "status": "MONITORED",
+                    "message": "RPM reading received successfully."
+                },
+                "battery_voltage": {
+                    "status": "NORMAL",
+                    "message": "Battery voltage is within demo limits."
+                }
+            },
+            "source": "ATHENA_HEALTH_SCORING_ENGINE"
+        },
+        "trends": {
+            "vehicle_id": "VH-001",
+            "report_timestamp": "2026-11-28T14:37:53.889219+00:00",
+            "observation_count": 6,
+            "observation_start": "2026-11-28T12:00:00Z",
+            "observation_end": "2026-11-28T12:05:00Z",
+            "trends_detected": 2,
+            "trend_results": {
+                "engine_temperature_c": {
+                    "sensor": "engine_temperature",
+                    "unit": "°C",
+                    "first_reading": 88.0,
+                    "last_reading": 92.0,
+                    "net_change": 4.0,
+                    "average_change_per_reading": 0.8,
+                    "direction": "RISING",
+                    "status": "TREND_DETECTED",
+                    "trend_detected": true,
+                    "message": "A consistent rising trend was detected.",
+                    "recommendation": "Review the temperature trend and operating conditions."
+                },
+                "battery_voltage_v": {
+                    "sensor": "battery_voltage",
+                    "unit": "V",
+                    "first_reading": 12.6,
+                    "last_reading": 12.35,
+                    "net_change": -0.25,
+                    "average_change_per_reading": -0.05,
+                    "direction": "FALLING",
+                    "status": "TREND_DETECTED",
+                    "trend_detected": true,
+                    "message": "A consistent falling trend was detected.",
+                    "recommendation": "Review the voltage trend and consider further inspection."
+                },
+                "engine_rpm": {
+                    "sensor": "engine_rpm",
+                    "unit": "RPM",
+                    "first_reading": 1400.0,
+                    "last_reading": 1450.0,
+                    "net_change": 50.0,
+                    "average_change_per_reading": 10.0,
+                    "direction": "FLUCTUATING",
+                    "status": "FLUCTUATING",
+                    "trend_detected": false,
+                    "message": "Readings changed in different directions during the observation period.",
+                    "recommendation": "Continue monitoring the readings."
+                }
+            },
+            "overall_trend_status": "TREND_DETECTED",
+            "source": "ATHENA_TREND_ANALYSIS_ENGINE",
+            "data_type": "ATHENA_SIMULATED_HISTORY"
+        },
+        "master": {
+            "report_id": "ATHENA-20261128143754",
+            "vehicle_id": "VH-001",
+            "report_timestamp": "2026-11-28T14:37:54.077925+00:00",
+            "system_status": "ATTENTION",
+            "summary": {
+                "overall_sensor_health": "NORMAL",
+                "health_score": 100,
+                "health_classification": "HEALTHY",
+                "current_alert_count": 0,
+                "critical_alert_count": 0,
+                "warning_alert_count": 0,
+                "trends_detected": 2
+            },
+            "key_findings": [
+                "Vehicle health from sensor analysis: NORMAL",
+                "Vehicle health score: 100/100 (HEALTHY)",
+                "Current managed alerts: 0",
+                "Trends detected: 2",
+                "engine_temperature rising trend: 4.0 °C",
+                "battery_voltage falling trend: -0.25 V"
+            ],
+            "recommendations": [
+                "Review the temperature trend and operating conditions.",
+                "Review the voltage trend and consider further inspection."
+            ],
+            "component_reports": {
+                "intelligence": {
+                    "vehicle_id": "VH-001",
+                    "analysis_timestamp": "2026-11-28T14:37:53.183130+00:00",
+                    "overall_health": "NORMAL",
+                    "sensor_analysis": {
+                        "engine_temperature": {
+                            "status": "NORMAL",
+                            "message": "Engine temperature is within demo limits."
+                        },
+                        "engine_rpm": {
+                            "status": "MONITORED",
+                            "message": "RPM reading received successfully."
+                        },
+                        "battery_voltage": {
+                            "status": "NORMAL",
+                            "message": "Battery voltage is within demo limits."
+                        }
+                    },
+                    "alerts": [],
+                    "source": "ATHENA_INTELLIGENCE_ENGINE"
+                },
+                "alerts": {
+                    "vehicle_id": "VH-001",
+                    "overall_health": "NORMAL",
+                    "summary": {
+                        "report_timestamp": "2026-11-28T14:37:53.443084+00:00",
+                        "current_alert_count": 0,
+                        "critical_alerts": 0,
+                        "warning_alerts": 0,
+                        "info_alerts": 0,
+                        "open_alerts": 0,
+                        "resolved_alerts": 0,
+                        "total_alerts_in_history": 0,
+                        "alert_manager_status": "OPERATIONAL"
+                    },
+                    "managed_alerts": [],
+                    "alert_history": []
+                },
+                "health": {
+                    "vehicle_id": "VH-001",
+                    "report_timestamp": "2026-11-28T14:37:53.658890+00:00",
+                    "health_score": 100,
+                    "maximum_score": 100,
+                    "health_classification": "HEALTHY",
+                    "health_description": "Scored readings are within demo limits.",
+                    "scored_sensor_count": 2,
+                    "scored_sensors": [
+                        "engine_temperature",
+                        "battery_voltage"
+                    ],
+                    "unscored_sensor_count": 1,
+                    "unscored_sensors": [
+                        "engine_rpm"
+                    ],
+                    "score_deductions": [],
+                    "sensor_statuses": {
+                        "engine_temperature": {
+                            "status": "NORMAL",
+                            "message": "Engine temperature is within demo limits."
+                        },
+                        "engine_rpm": {
+                            "status": "MONITORED",
+                            "message": "RPM reading received successfully."
+                        },
+                        "battery_voltage": {
+                            "status": "NORMAL",
+                            "message": "Battery voltage is within demo limits."
+                        }
+                    },
+                    "source": "ATHENA_HEALTH_SCORING_ENGINE"
+                },
+                "trends": {
+                    "vehicle_id": "VH-001",
+                    "report_timestamp": "2026-11-28T14:37:53.889219+00:00",
+                    "observation_count": 6,
+                    "observation_start": "2026-11-28T12:00:00Z",
+                    "observation_end": "2026-11-28T12:05:00Z",
+                    "trends_detected": 2,
+                    "trend_results": {
+                        "engine_temperature_c": {
+                            "sensor": "engine_temperature",
+                            "unit": "°C",
+                            "first_reading": 88.0,
+                            "last_reading": 92.0,
+                            "net_change": 4.0,
+                            "average_change_per_reading": 0.8,
+                            "direction": "RISING",
+                            "status": "TREND_DETECTED",
+                            "trend_detected": true,
+                            "message": "A consistent rising trend was detected.",
+                            "recommendation": "Review the temperature trend and operating conditions."
+                        },
+                        "battery_voltage_v": {
+                            "sensor": "battery_voltage",
+                            "unit": "V",
+                            "first_reading": 12.6,
+                            "last_reading": 12.35,
+                            "net_change": -0.25,
+                            "average_change_per_reading": -0.05,
+                            "direction": "FALLING",
+                            "status": "TREND_DETECTED",
+                            "trend_detected": true,
+                            "message": "A consistent falling trend was detected.",
+                            "recommendation": "Review the voltage trend and consider further inspection."
+                        },
+                        "engine_rpm": {
+                            "sensor": "engine_rpm",
+                            "unit": "RPM",
+                            "first_reading": 1400.0,
+                            "last_reading": 1450.0,
+                            "net_change": 50.0,
+                            "average_change_per_reading": 10.0,
+                            "direction": "FLUCTUATING",
+                            "status": "FLUCTUATING",
+                            "trend_detected": false,
+                            "message": "Readings changed in different directions during the observation period.",
+                            "recommendation": "Continue monitoring the readings."
+                        }
+                    },
+                    "overall_trend_status": "TREND_DETECTED",
+                    "source": "ATHENA_TREND_ANALYSIS_ENGINE",
+                    "data_type": "ATHENA_SIMULATED_HISTORY"
+                }
+            },
+            "source": "ATHENA_UNIFIED_INTELLIGENCE"
+        },
+        "risk": {
+            "report_id": "ATHENA-RISK-20261128143754",
+            "generated_at": "2026-11-28T14:37:54.335524+00:00",
+            "vehicle_id": "VH-001",
+            "risk_assessment": {
+                "risk_score": 40,
+                "risk_level": "MODERATE",
+                "description": "Some indicators require attention. Continue monitoring vehicle telemetry.",
+                "method": "RULE_BASED_DEMO_ESTIMATION",
+                "is_validated_prediction": false,
+                "risk_breakdown": {
+                    "base_points": 10,
+                    "health_points": 0,
+                    "sensor_points": 0,
+                    "critical_alert_points": 0,
+                    "warning_alert_points": 0,
+                    "trend_points": 30
+                }
+            },
+            "vehicle_summary": {
+                "health_score": 100.0,
+                "health_classification": "HEALTHY",
+                "sensor_health": "NORMAL",
+                "current_alerts": 0,
+                "critical_alerts": 0,
+                "warning_alerts": 0,
+                "info_alerts": 0,
+                "trends_detected": 2
+            },
+            "risk_reasons": [
+                "Vehicle health score is within the healthy range.",
+                "No current managed alerts are active.",
+                "2 historical trend(s) require monitoring."
+            ],
+            "detected_trends": [
+                {
+                    "sensor": "engine_temperature",
+                    "direction": "RISING",
+                    "status": "TREND_DETECTED",
+                    "change": 4.0,
+                    "message": "A consistent rising trend was detected.",
+                    "recommendation": "Review the temperature trend and operating conditions."
+                },
+                {
+                    "sensor": "battery_voltage",
+                    "direction": "FALLING",
+                    "status": "TREND_DETECTED",
+                    "change": -0.25,
+                    "message": "A consistent falling trend was detected.",
+                    "recommendation": "Review the voltage trend and consider further inspection."
+                }
+            ],
+            "recommendations": [
+                "Review the engine temperature trend and operating conditions.",
+                "Review the battery voltage trend and consider further assessment."
+            ],
+            "data_quality": {
+                "status": "VALIDATED",
+                "reports_checked": 5,
+                "vehicle_ids_consistent": true,
+                "trend_count_consistent": true,
+                "alert_counts_consistent": true
+            },
+            "disclaimer": "This is an illustrative rule-based risk estimate generated from demo telemetry. It is not a validated prediction of vehicle failure and should not replace professional inspection or manufacturer guidance."
+        }
+    }
+}

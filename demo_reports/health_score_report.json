@@ -1,0 +1,33 @@
+{
+    "vehicle_id": "VH-001",
+    "report_timestamp": "2026-11-28T14:37:53.658890+00:00",
+    "health_score": 100,
+    "maximum_score": 100,
+    "health_classification": "HEALTHY",
+    "health_description": "Scored readings are within demo limits.",
+    "scored_sensor_count": 2,
+    "scored_sensors": [
+        "engine_temperature",
+        "battery_voltage"
+    ],
+    "unscored_sensor_count": 1,
+    "unscored_sensors": [
+        "engine_rpm"
+    ],
+    "score_deductions": [],
+    "sensor_statuses": {
+        "engine_temperature": {
+            "status": "NORMAL",
+            "message": "Engine temperature is within demo limits."
+        },
+        "engine_rpm": {
+            "status": "MONITORED",
+            "message": "RPM reading received successfully."
+        },
+        "battery_voltage": {
+            "status": "NORMAL",
+            "message": "Battery voltage is within demo limits."
+        }
+    },
+    "source": "ATHENA_HEALTH_SCORING_ENGINE"
+}

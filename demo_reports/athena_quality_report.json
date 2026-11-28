@@ -1,0 +1,678 @@
+{
+    "vehicle_id": "VH-001",
+    "report_timestamp": "2026-11-28T14:37:54.748343+00:00",
+    "quality_summary": {
+        "total_checks": 133,
+        "passed": 133,
+        "warnings": 0,
+        "failed": 0,
+        "status": "PASS"
+    },
+    "checks": [
+        {
+            "name": "telemetry JSON loading",
+            "status": "PASS",
+            "message": "sample_telemetry.json loaded successfully."
+        },
+        {
+            "name": "history JSON loading",
+            "status": "PASS",
+            "message": "telemetry_history.json loaded successfully."
+        },
+        {
+            "name": "analysis JSON loading",
+            "status": "PASS",
+            "message": "athena_analysis.json loaded successfully."
+        },
+        {
+            "name": "alerts JSON loading",
+            "status": "PASS",
+            "message": "alert_management_report.json loaded successfully."
+        },
+        {
+            "name": "health JSON loading",
+            "status": "PASS",
+            "message": "health_score_report.json loaded successfully."
+        },
+        {
+            "name": "trends JSON loading",
+            "status": "PASS",
+            "message": "trend_analysis_report.json loaded successfully."
+        },
+        {
+            "name": "master JSON loading",
+            "status": "PASS",
+            "message": "athena_master_report.json loaded successfully."
+        },
+        {
+            "name": "risk JSON loading",
+            "status": "PASS",
+            "message": "athena_risk_report.json loaded successfully."
+        },
+        {
+            "name": "dashboard JSON loading",
+            "status": "PASS",
+            "message": "athena_dashboard_data.json loaded successfully."
+        },
+        {
+            "name": "Telemetry vehicle ID",
+            "status": "PASS",
+            "message": "Vehicle ID: VH-001"
+        },
+        {
+            "name": "Telemetry sensor object",
+            "status": "PASS",
+            "message": "Required object is available."
+        },
+        {
+            "name": "Telemetry engine_temperature_c",
+            "status": "PASS",
+            "message": "Value 88.5 is within the accepted range."
+        },
+        {
+            "name": "Telemetry engine_rpm",
+            "status": "PASS",
+            "message": "Value 1450 is within the accepted range."
+        },
+        {
+            "name": "Telemetry battery_voltage_v",
+            "status": "PASS",
+            "message": "Value 12.6 is within the accepted range."
+        },
+        {
+            "name": "Telemetry vehicle_speed_kmh",
+            "status": "PASS",
+            "message": "Value 62 is within the accepted range."
+        },
+        {
+            "name": "Telemetry timestamp",
+            "status": "PASS",
+            "message": "Timestamp is valid."
+        },
+        {
+            "name": "History minimum readings",
+            "status": "PASS",
+            "message": "Found 6 historical readings."
+        },
+        {
+            "name": "History reading 1 timestamp",
+            "status": "PASS",
+            "message": "Timestamp is valid."
+        },
+        {
+            "name": "History reading 1 engine_temperature_c",
+            "status": "PASS",
+            "message": "Value 88.0 is within the accepted range."
+        },
+        {
+            "name": "History reading 1 engine_rpm",
+            "status": "PASS",
+            "message": "Value 1400 is within the accepted range."
+        },
+        {
+            "name": "History reading 1 battery_voltage_v",
+            "status": "PASS",
+            "message": "Value 12.6 is within the accepted range."
+        },
+        {
+            "name": "History reading 2 timestamp",
+            "status": "PASS",
+            "message": "Timestamp is valid."
+        },
+        {
+            "name": "History reading 2 engine_temperature_c",
+            "status": "PASS",
+            "message": "Value 88.7 is within the accepted range."
+        },
+        {
+            "name": "History reading 2 engine_rpm",
+            "status": "PASS",
+            "message": "Value 1450 is within the accepted range."
+        },
+        {
+            "name": "History reading 2 battery_voltage_v",
+            "status": "PASS",
+            "message": "Value 12.55 is within the accepted range."
+        },
+        {
+            "name": "History reading 3 timestamp",
+            "status": "PASS",
+            "message": "Timestamp is valid."
+        },
+        {
+            "name": "History reading 3 engine_temperature_c",
+            "status": "PASS",
+            "message": "Value 89.4 is within the accepted range."
+        },
+        {
+            "name": "History reading 3 engine_rpm",
+            "status": "PASS",
+            "message": "Value 1500 is within the accepted range."
+        },
+        {
+            "name": "History reading 3 battery_voltage_v",
+            "status": "PASS",
+            "message": "Value 12.5 is within the accepted range."
+        },
+        {
+            "name": "History reading 4 timestamp",
+            "status": "PASS",
+            "message": "Timestamp is valid."
+        },
+        {
+            "name": "History reading 4 engine_temperature_c",
+            "status": "PASS",
+            "message": "Value 90.2 is within the accepted range."
+        },
+        {
+            "name": "History reading 4 engine_rpm",
+            "status": "PASS",
+            "message": "Value 1470 is within the accepted range."
+        },
+        {
+            "name": "History reading 4 battery_voltage_v",
+            "status": "PASS",
+            "message": "Value 12.45 is within the accepted range."
+        },
+        {
+            "name": "History reading 5 timestamp",
+            "status": "PASS",
+            "message": "Timestamp is valid."
+        },
+        {
+            "name": "History reading 5 engine_temperature_c",
+            "status": "PASS",
+            "message": "Value 91.0 is within the accepted range."
+        },
+        {
+            "name": "History reading 5 engine_rpm",
+            "status": "PASS",
+            "message": "Value 1430 is within the accepted range."
+        },
+        {
+            "name": "History reading 5 battery_voltage_v",
+            "status": "PASS",
+            "message": "Value 12.4 is within the accepted range."
+        },
+        {
+            "name": "History reading 6 timestamp",
+            "status": "PASS",
+            "message": "Timestamp is valid."
+        },
+        {
+            "name": "History reading 6 engine_temperature_c",
+            "status": "PASS",
+            "message": "Value 92.0 is within the accepted range."
+        },
+        {
+            "name": "History reading 6 engine_rpm",
+            "status": "PASS",
+            "message": "Value 1450 is within the accepted range."
+        },
+        {
+            "name": "History reading 6 battery_voltage_v",
+            "status": "PASS",
+            "message": "Value 12.35 is within the accepted range."
+        },
+        {
+            "name": "History chronological order",
+            "status": "PASS",
+            "message": "All readings are in strictly increasing timestamp order."
+        },
+        {
+            "name": "history vehicle ID consistency",
+            "status": "PASS",
+            "message": "Expected VH-001; received VH-001."
+        },
+        {
+            "name": "analysis vehicle ID consistency",
+            "status": "PASS",
+            "message": "Expected VH-001; received VH-001."
+        },
+        {
+            "name": "alerts vehicle ID consistency",
+            "status": "PASS",
+            "message": "Expected VH-001; received VH-001."
+        },
+        {
+            "name": "health vehicle ID consistency",
+            "status": "PASS",
+            "message": "Expected VH-001; received VH-001."
+        },
+        {
+            "name": "trends vehicle ID consistency",
+            "status": "PASS",
+            "message": "Expected VH-001; received VH-001."
+        },
+        {
+            "name": "master vehicle ID consistency",
+            "status": "PASS",
+            "message": "Expected VH-001; received VH-001."
+        },
+        {
+            "name": "risk vehicle ID consistency",
+            "status": "PASS",
+            "message": "Expected VH-001; received VH-001."
+        },
+        {
+            "name": "dashboard vehicle ID consistency",
+            "status": "PASS",
+            "message": "Expected VH-001; received VH-001."
+        },
+        {
+            "name": "Analysis engine_temperature",
+            "status": "PASS",
+            "message": "Sensor status is available."
+        },
+        {
+            "name": "Analysis engine_rpm",
+            "status": "PASS",
+            "message": "Sensor status is available."
+        },
+        {
+            "name": "Analysis battery_voltage",
+            "status": "PASS",
+            "message": "Sensor status is available."
+        },
+        {
+            "name": "Analysis alerts structure",
+            "status": "PASS",
+            "message": "Analysis contains 0 alert(s)."
+        },
+        {
+            "name": "Alert count current_alert_count",
+            "status": "PASS",
+            "message": "Value: 0"
+        },
+        {
+            "name": "Alert count critical_alerts",
+            "status": "PASS",
+            "message": "Value: 0"
+        },
+        {
+            "name": "Alert count warning_alerts",
+            "status": "PASS",
+            "message": "Value: 0"
+        },
+        {
+            "name": "Alert count info_alerts",
+            "status": "PASS",
+            "message": "Value: 0"
+        },
+        {
+            "name": "Alert count open_alerts",
+            "status": "PASS",
+            "message": "Value: 0"
+        },
+        {
+            "name": "Alert count resolved_alerts",
+            "status": "PASS",
+            "message": "Value: 0"
+        },
+        {
+            "name": "Alert count total_alerts_in_history",
+            "status": "PASS",
+            "message": "Value: 0"
+        },
+        {
+            "name": "Managed alert count consistency",
+            "status": "PASS",
+            "message": "Summary reports 0; list contains 0."
+        },
+        {
+            "name": "Alert severity total consistency",
+            "status": "PASS",
+            "message": "Severity total 0; current alerts 0."
+        },
+        {
+            "name": "Alert history count consistency",
+            "status": "PASS",
+            "message": "Summary reports 0; history contains 0."
+        },
+        {
+            "name": "Health score range",
+            "status": "PASS",
+            "message": "Value 100 is within the accepted range."
+        },
+        {
+            "name": "Health classification consistency",
+            "status": "PASS",
+            "message": "Expected HEALTHY; received HEALTHY."
+        },
+        {
+            "name": "Scored sensor count consistency",
+            "status": "PASS",
+            "message": "Count: 2; list length: 2."
+        },
+        {
+            "name": "Unscored sensor count consistency",
+            "status": "PASS",
+            "message": "Count: 1; list length: 1."
+        },
+        {
+            "name": "Health sensor statuses",
+            "status": "PASS",
+            "message": "All expected sensor statuses are available."
+        },
+        {
+            "name": "Expected trend sensors",
+            "status": "PASS",
+            "message": "All expected trend sensors are available."
+        },
+        {
+            "name": "Trend engine_rpm detection flag",
+            "status": "PASS",
+            "message": "No trend detected for this sensor."
+        },
+        {
+            "name": "Trend battery_voltage_v detection flag",
+            "status": "PASS",
+            "message": "Trend detection flag is valid."
+        },
+        {
+            "name": "Trend engine_temperature_c detection flag",
+            "status": "PASS",
+            "message": "Trend detection flag is valid."
+        },
+        {
+            "name": "Trend count consistency",
+            "status": "PASS",
+            "message": "Report count: 2; calculated count: 2."
+        },
+        {
+            "name": "Trend observation time range",
+            "status": "PASS",
+            "message": "Observation start and end timestamps are valid."
+        },
+        {
+            "name": "Trend observation count",
+            "status": "PASS",
+            "message": "Observation count: 6."
+        },
+        {
+            "name": "Master summary overall_sensor_health",
+            "status": "PASS",
+            "message": "Value: NORMAL"
+        },
+        {
+            "name": "Master summary health_score",
+            "status": "PASS",
+            "message": "Value: 100"
+        },
+        {
+            "name": "Master summary health_classification",
+            "status": "PASS",
+            "message": "Value: HEALTHY"
+        },
+        {
+            "name": "Master summary current_alert_count",
+            "status": "PASS",
+            "message": "Value: 0"
+        },
+        {
+            "name": "Master summary critical_alert_count",
+            "status": "PASS",
+            "message": "Value: 0"
+        },
+        {
+            "name": "Master summary warning_alert_count",
+            "status": "PASS",
+            "message": "Value: 0"
+        },
+        {
+            "name": "Master summary trends_detected",
+            "status": "PASS",
+            "message": "Value: 2"
+        },
+        {
+            "name": "Master key findings",
+            "status": "PASS",
+            "message": "Key findings list is available."
+        },
+        {
+            "name": "Master recommendations",
+            "status": "PASS",
+            "message": "Recommendations list is available."
+        },
+        {
+            "name": "Risk score range",
+            "status": "PASS",
+            "message": "Value 40 is within the accepted range."
+        },
+        {
+            "name": "Risk level consistency",
+            "status": "PASS",
+            "message": "Expected MODERATE; received MODERATE."
+        },
+        {
+            "name": "Risk prediction disclaimer",
+            "status": "PASS",
+            "message": "Risk output correctly identifies itself as an illustrative estimate."
+        },
+        {
+            "name": "Risk breakdown structure",
+            "status": "PASS",
+            "message": "Risk breakdown is available."
+        },
+        {
+            "name": "Risk vehicle summary",
+            "status": "PASS",
+            "message": "Risk vehicle summary is available."
+        },
+        {
+            "name": "Risk detected trends",
+            "status": "PASS",
+            "message": "Found 2 detected trend(s)."
+        },
+        {
+            "name": "Risk data quality status",
+            "status": "PASS",
+            "message": "Risk input data quality is marked VALIDATED."
+        },
+        {
+            "name": "Dashboard recommendations",
+            "status": "PASS",
+            "message": "Recommendations list is available."
+        },
+        {
+            "name": "Dashboard summary system_status",
+            "status": "PASS",
+            "message": "Value: ATTENTION."
+        },
+        {
+            "name": "Dashboard summary system_status_message",
+            "status": "PASS",
+            "message": "Value: No active alerts, but 2 sensor trend(s) require monitoring.."
+        },
+        {
+            "name": "Dashboard summary health_classification",
+            "status": "PASS",
+            "message": "Value: HEALTHY."
+        },
+        {
+            "name": "Dashboard summary risk_level",
+            "status": "PASS",
+            "message": "Value: MODERATE."
+        },
+        {
+            "name": "Dashboard summary health_score",
+            "status": "PASS",
+            "message": "Value: 100."
+        },
+        {
+            "name": "Dashboard summary risk_score",
+            "status": "PASS",
+            "message": "Value: 40."
+        },
+        {
+            "name": "Dashboard summary current_alerts",
+            "status": "PASS",
+            "message": "Value: 0."
+        },
+        {
+            "name": "Dashboard summary critical_alerts",
+            "status": "PASS",
+            "message": "Value: 0."
+        },
+        {
+            "name": "Dashboard summary warning_alerts",
+            "status": "PASS",
+            "message": "Value: 0."
+        },
+        {
+            "name": "Dashboard summary trends_detected",
+            "status": "PASS",
+            "message": "Value: 2."
+        },
+        {
+            "name": "Dashboard sensor engine_temperature",
+            "status": "PASS",
+            "message": "Sensor status and message are available."
+        },
+        {
+            "name": "Dashboard sensor engine_rpm",
+            "status": "PASS",
+            "message": "Sensor status and message are available."
+        },
+        {
+            "name": "Dashboard sensor battery_voltage",
+            "status": "PASS",
+            "message": "Sensor status and message are available."
+        },
+        {
+            "name": "Dashboard trend keys",
+            "status": "PASS",
+            "message": "All expected dashboard trend records are available."
+        },
+        {
+            "name": "Dashboard trend engine_rpm detection",
+            "status": "PASS",
+            "message": "Detection flag: False."
+        },
+        {
+            "name": "Dashboard trend battery_voltage_v detection",
+            "status": "PASS",
+            "message": "Detection flag: True."
+        },
+        {
+            "name": "Dashboard trend engine_temperature_c detection",
+            "status": "PASS",
+            "message": "Detection flag: True."
+        },
+        {
+            "name": "Dashboard trend count consistency",
+            "status": "PASS",
+            "message": "Summary reports 2; trend records contain 2 detected trends."
+        },
+        {
+            "name": "Dashboard embedded telemetry vehicle ID",
+            "status": "PASS",
+            "message": "Embedded and standalone vehicle IDs match."
+        },
+        {
+            "name": "Dashboard embedded alerts vehicle ID",
+            "status": "PASS",
+            "message": "Embedded and standalone vehicle IDs match."
+        },
+        {
+            "name": "Dashboard embedded health vehicle ID",
+            "status": "PASS",
+            "message": "Embedded and standalone vehicle IDs match."
+        },
+        {
+            "name": "Dashboard embedded trends vehicle ID",
+            "status": "PASS",
+            "message": "Embedded and standalone vehicle IDs match."
+        },
+        {
+            "name": "Dashboard embedded master vehicle ID",
+            "status": "PASS",
+            "message": "Embedded and standalone vehicle IDs match."
+        },
+        {
+            "name": "Dashboard embedded risk vehicle ID",
+            "status": "PASS",
+            "message": "Embedded and standalone vehicle IDs match."
+        },
+        {
+            "name": "Dashboard health score consistency",
+            "status": "PASS",
+            "message": "Dashboard and health report scores match."
+        },
+        {
+            "name": "Dashboard risk score consistency",
+            "status": "PASS",
+            "message": "Dashboard and risk report scores match."
+        },
+        {
+            "name": "Dashboard alert count consistency",
+            "status": "PASS",
+            "message": "Dashboard and alert report counts match."
+        },
+        {
+            "name": "Dashboard trend count consistency",
+            "status": "PASS",
+            "message": "Dashboard and trend report counts match."
+        },
+        {
+            "name": "Dashboard engine_temperature status consistency",
+            "status": "PASS",
+            "message": "Dashboard and analysis sensor statuses match."
+        },
+        {
+            "name": "Dashboard engine_rpm status consistency",
+            "status": "PASS",
+            "message": "Dashboard and analysis sensor statuses match."
+        },
+        {
+            "name": "Dashboard battery_voltage status consistency",
+            "status": "PASS",
+            "message": "Dashboard and analysis sensor statuses match."
+        },
+        {
+            "name": "Dashboard engine_rpm trend consistency",
+            "status": "PASS",
+            "message": "Dashboard and trend report detection flags match."
+        },
+        {
+            "name": "Dashboard battery_voltage_v trend consistency",
+            "status": "PASS",
+            "message": "Dashboard and trend report detection flags match."
+        },
+        {
+            "name": "Dashboard engine_temperature_c trend consistency",
+            "status": "PASS",
+            "message": "Dashboard and trend report detection flags match."
+        },
+        {
+            "name": "analysis report timestamp",
+            "status": "PASS",
+            "message": "Report timestamp is valid."
+        },
+        {
+            "name": "alerts report timestamp",
+            "status": "PASS",
+            "message": "Report timestamp is valid."
+        },
+        {
+            "name": "health report timestamp",
+            "status": "PASS",
+            "message": "Report timestamp is valid."
+        },
+        {
+            "name": "trends report timestamp",
+            "status": "PASS",
+            "message": "Report timestamp is valid."
+        },
+        {
+            "name": "master report timestamp",
+            "status": "PASS",
+            "message": "Report timestamp is valid."
+        },
+        {
+            "name": "risk report timestamp",
+            "status": "PASS",
+            "message": "Report timestamp is valid."
+        }
+    ]
+}

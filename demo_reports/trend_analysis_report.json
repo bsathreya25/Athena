@@ -1,0 +1,52 @@
+{
+    "vehicle_id": "VH-001",
+    "report_timestamp": "2026-11-28T14:37:53.889219+00:00",
+    "observation_count": 6,
+    "observation_start": "2026-11-28T12:00:00Z",
+    "observation_end": "2026-11-28T12:05:00Z",
+    "trends_detected": 2,
+    "trend_results": {
+        "engine_temperature_c": {
+            "sensor": "engine_temperature",
+            "unit": "\u00b0C",
+            "first_reading": 88.0,
+            "last_reading": 92.0,
+            "net_change": 4.0,
+            "average_change_per_reading": 0.8,
+            "direction": "RISING",
+            "status": "TREND_DETECTED",
+            "trend_detected": true,
+            "message": "A consistent rising trend was detected.",
+            "recommendation": "Review the temperature trend and operating conditions."
+        },
+        "battery_voltage_v": {
+            "sensor": "battery_voltage",
+            "unit": "V",
+            "first_reading": 12.6,
+            "last_reading": 12.35,
+            "net_change": -0.25,
+            "average_change_per_reading": -0.05,
+            "direction": "FALLING",
+            "status": "TREND_DETECTED",
+            "trend_detected": true,
+            "message": "A consistent falling trend was detected.",
+            "recommendation": "Review the voltage trend and consider further inspection."
+        },
+        "engine_rpm": {
+            "sensor": "engine_rpm",
+            "unit": "RPM",
+            "first_reading": 1400.0,
+            "last_reading": 1450.0,
+            "net_change": 50.0,
+            "average_change_per_reading": 10.0,
+            "direction": "FLUCTUATING",
+            "status": "FLUCTUATING",
+            "trend_detected": false,
+            "message": "Readings changed in different directions during the observation period.",
+            "recommendation": "Continue monitoring the readings."
+        }
+    },
+    "overall_trend_status": "TREND_DETECTED",
+    "source": "ATHENA_TREND_ANALYSIS_ENGINE",
+    "data_type": "ATHENA_SIMULATED_HISTORY"
+}
