@@ -170,48 +170,7 @@ Here’s a cleaner, consistent layout for the tables in this conversation.
 
 
 ## System Architecture
-
-```text
-Simulated Vehicle Telemetry
-          |
-          v
-   Condense / Kafka
-          |
-          v
-   Python Kafka Consumer
-          |
-          v
-     Health Engine
-          |
-          v
-      SQLite DB
-          |
-          v
-      FastAPI REST API
-          |
-          v
-    React Dashboard
-```
-
-## Technologies Used
-
-- Python
-- FastAPI
-- Apache Kafka / Condense
-- SQLite
-- React
-- TypeScript
-- Vite
-- Git and GitHub
-
-## Installation
-
-### 1. Clone the repository
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd Athena
-```
+<img width="720" height="2150" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/1e42f0ce-cf6f-4e79-b5a2-f03679abd74a" />
 
 ### 2. Set up the Python environment
 
