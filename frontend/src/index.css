@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans: "Public Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-athena-canvas: #F4F6FA;
+  --color-athena-surface: #FFFFFF;
+  --color-athena-obsidian: #0E1116;
+  --color-athena-obsidian-elevated: #171C24;
+  --color-athena-border: #E8ECF2;
+  --color-athena-divider: #EEF2F6;
+  --color-athena-ink: #0D1014;
+  --color-athena-muted: #64748B;
+  --color-athena-subtle: #94A3B8;
+  --color-athena-royal: #3361FF;
+  --color-athena-emerald: #10B981;
+  --color-athena-amber: #D97706;
+  --color-athena-crimson: #DC2626;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #F4F6FA;
+    color: #0D1014;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.bento-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E8ECF2;
+  border-radius: 22px;
+  box-shadow: 0 6px 24px -12px rgba(15, 23, 42, 0.06);
+}
+
+.bento-obsidian {
+  background-color: #0E1116;
+  border: 1px solid #1E242E;
+  border-radius: 22px;
+  box-shadow: 0 14px 32px -16px rgba(13, 16, 20, 0.35);
+}
+
+/* Crisp light scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

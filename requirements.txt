@@ -1,7 +1,11 @@
 # Kafka connectivity
 confluent-kafka==2.16.2
 
-# Dashboard and data processing
+# Backend REST API
+fastapi==0.165.0
+uvicorn==0.54.0
+
+# Legacy Streamlit dashboard and data processing
 pandas==3.1.1
 plotly==7.2.0
 streamlit==1.67.0

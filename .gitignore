@@ -248,3 +248,10 @@ backups/
 
 # ATHENA: TEMPORARY FILES
 *.tmp
+node_modules/
+frontend/dist/
+
+# ATHENA: LOCAL STREAMLIT DASHBOARD BACKUPS
+dashboard/app.py.backup
+dashboard/app.py.backup-before-light-redesign
+dashboard/app.py.pre_redesign

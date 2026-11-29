@@ -1,4 +1,3 @@
-
 import json
 import sqlite3
 import hashlib
@@ -92,7 +91,6 @@ def initialize_database():
             )
         """)
 
-        # Inspect existing schema.
         cursor.execute("PRAGMA table_info(vehicle_readings)")
 
         columns = {
@@ -105,6 +103,14 @@ def initialize_database():
             cursor.execute("""
                 ALTER TABLE vehicle_readings
                 ADD COLUMN idempotency_key TEXT
+            """)
+
+        # Persist the complete health engine state.
+        if "vehicle_state_json" not in columns:
+
+            cursor.execute("""
+                ALTER TABLE vehicle_readings
+                ADD COLUMN vehicle_state_json TEXT
             """)
 
         # Backfill existing telemetry identities.
@@ -127,8 +133,6 @@ def initialize_database():
 
                 reading_id = generate_reading_id(data)
 
-                # Avoid assigning the same identity to multiple
-                # historical rows if duplicates already exist.
                 cursor.execute("""
                     SELECT 1
                     FROM vehicle_readings
@@ -152,7 +156,6 @@ def initialize_database():
                     f"for reading ID {row_id}"
                 )
 
-        # Enforce uniqueness after backfilling.
         cursor.execute("""
             CREATE UNIQUE INDEX IF NOT EXISTS
             idx_vehicle_reading_identity
@@ -185,7 +188,10 @@ def load_active_states():
         cursor = connection.cursor()
 
         cursor.execute("""
-            SELECT asset_id, active_issues_json
+            SELECT
+                asset_id,
+                active_issues_json,
+                vehicle_state_json
             FROM vehicle_readings
             WHERE id IN (
                 SELECT MAX(id)
@@ -196,20 +202,52 @@ def load_active_states():
 
         rows = cursor.fetchall()
 
-        for asset_id, issues_json in rows:
+        for asset_id, issues_json, state_json in rows:
 
+            # Prefer the complete persisted state.
+            if state_json:
+                try:
+                    state = json.loads(state_json)
+
+                    if isinstance(state, dict):
+                        state.setdefault("issues", {})
+                        state.setdefault("dtc_active_issues", [])
+                        state.setdefault("dtc_missing_counts", {})
+
+                        vehicle_states[asset_id] = state
+                        continue
+
+                    print(
+                        f"Invalid complete state for {asset_id}; "
+                        "trying legacy fallback."
+                    )
+
+                except (json.JSONDecodeError, TypeError, ValueError):
+                    print(
+                        f"Corrupt complete state for {asset_id}; "
+                        "trying legacy fallback."
+                    )
+
+            # Backward compatibility and recovery fallback.
             try:
+                issues = (
+                    json.loads(issues_json)
+                    if issues_json else {}
+                )
 
-                issues = json.loads(
-                    issues_json
-                ) if issues_json else {}
+                if not isinstance(issues, dict):
+                    raise ValueError("Legacy issues state is not a dictionary")
 
                 vehicle_states[asset_id] = {
-                    "issues": issues
+                    "issues": issues,
+                    # Legacy records do not preserve fault provenance.
+                    # Conservatively debounce recovery for all restored
+                    # active issues rather than resolving them immediately.
+                    "dtc_active_issues": sorted(issues.keys()),
+                    "dtc_missing_counts": {}
                 }
 
-            except (json.JSONDecodeError, TypeError):
-
+            except (json.JSONDecodeError, TypeError, ValueError):
                 print(
                     f"Could not restore state for {asset_id}"
                 )
@@ -226,7 +264,7 @@ def load_active_states():
 # 6. SAVE VEHICLE TELEMETRY AND HEALTH
 # ==================================================
 
-def save_vehicle_reading(data, result):
+def save_vehicle_reading(data, result, current_state=None):
 
     asset_id = result["asset_id"]
 
@@ -240,6 +278,13 @@ def save_vehicle_reading(data, result):
 
     reading_id = generate_reading_id(data)
 
+    if current_state is None:
+        current_state = {
+            "issues": result["active_issues"],
+            "dtc_active_issues": [],
+            "dtc_missing_counts": {}
+        }
+
     with get_connection() as connection:
 
         cursor = connection.cursor()
@@ -252,9 +297,10 @@ def save_vehicle_reading(data, result):
                 status,
                 active_issues_json,
                 telemetry_json,
-                idempotency_key
+                idempotency_key,
+                vehicle_state_json
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         """, (
             asset_id,
             timestamp,
@@ -262,10 +308,11 @@ def save_vehicle_reading(data, result):
             result["status"],
             json.dumps(result["active_issues"]),
             json.dumps(data),
-            reading_id
+            reading_id,
+            json.dumps(current_state)
         ))
 
-        # Reject duplicate telemetry and its duplicate events.
+        # Reject duplicate telemetry and duplicate events.
         if cursor.rowcount == 0:
 
             print(

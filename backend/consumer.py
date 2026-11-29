@@ -1,15 +1,24 @@
+
 import json
 import os
 from pathlib import Path
 
 from confluent_kafka import Consumer, KafkaException
 
-from health_engine import evaluate_vehicle
-from history import (
-    initialize_database,
-    save_vehicle_reading,
-    load_active_states
-)
+try:
+    from .health_engine import evaluate_vehicle
+    from .history import (
+        initialize_database,
+        save_vehicle_reading,
+        load_active_states
+    )
+except ImportError:
+    from health_engine import evaluate_vehicle
+    from history import (
+        initialize_database,
+        save_vehicle_reading,
+        load_active_states
+    )
 
 
 # ==================================================
@@ -122,7 +131,11 @@ def analyse_record(data):
     )
 
     try:
-        saved = save_vehicle_reading(data, result)
+        saved = save_vehicle_reading(
+            data,
+            result,
+            current_state
+        )
 
     except Exception as error:
         print(f"DATABASE SAVE FAILED: {error}")
@@ -171,7 +184,43 @@ def analyse_record(data):
 
 
 # ==================================================
-# 5. KAFKA CONSUMER
+# 5. KAFKA OFFSET COMMIT
+# ==================================================
+
+def commit_message(consumer, message):
+
+    try:
+        committed_partitions = consumer.commit(
+            message=message,
+            asynchronous=False
+        )
+
+    except Exception as error:
+        print(f"KAFKA OFFSET COMMIT ERROR: {error}")
+        return False
+
+    if committed_partitions is None:
+        print(
+            "KAFKA OFFSET COMMIT FAILED: "
+            "No result returned."
+        )
+        return False
+
+    for partition in committed_partitions:
+
+        if partition.error is not None:
+            print(
+                f"KAFKA OFFSET COMMIT FAILED: "
+                f"{partition.topic}[{partition.partition}]: "
+                f"{partition.error}"
+            )
+            return False
+
+    return True
+
+
+# ==================================================
+# 6. KAFKA CONSUMER
 # ==================================================
 
 def main():
@@ -204,59 +253,107 @@ def main():
                 print(f"Kafka error: {message.error()}")
                 continue
 
+            # --------------------------------------
+            # DECODE AND VALIDATE MESSAGE
+            # --------------------------------------
+
             try:
                 raw_data = message.value().decode("utf-8")
                 vehicle_data = json.loads(raw_data)
 
-                if not isinstance(vehicle_data, dict):
-                    print(
-                        "Skipping invalid telemetry: "
-                        "expected JSON object."
-                    )
-                    consumer.commit(
-                        message=message,
-                        asynchronous=False
-                    )
-                    continue
-
             except (UnicodeDecodeError, json.JSONDecodeError) as error:
+
                 print(f"Message decoding error: {error}")
-                consumer.commit(
-                    message=message,
-                    asynchronous=False
-                )
+                print("Discarding malformed message.")
+
+                if not commit_message(consumer, message):
+                    print(
+                        "CONSUMER STOPPED: "
+                        "Could not commit discarded message."
+                    )
+                    break
+
                 continue
+
+            if not isinstance(vehicle_data, dict):
+
+                print(
+                    "Skipping invalid telemetry: "
+                    "expected JSON object."
+                )
+
+                if not commit_message(consumer, message):
+                    print(
+                        "CONSUMER STOPPED: "
+                        "Could not commit discarded message."
+                    )
+                    break
+
+                continue
+
+            # --------------------------------------
+            # PROCESS TELEMETRY
+            # --------------------------------------
 
             try:
                 success = analyse_record(vehicle_data)
 
-                if not success:
-                    continue
-
-                consumer.commit(
-                    message=message,
-                    asynchronous=False
-                )
-
-            except KafkaException as error:
-                print(f"Kafka processing/commit error: {error}")
-
             except Exception as error:
-                print(f"Vehicle processing error: {error}")
+
+                print(
+                    f"VEHICLE PROCESSING FAILED: {error}"
+                )
+                print(
+                    "CONSUMER STOPPED: "
+                    "Message was not committed."
+                )
+                break
+
+            if not success:
+
+                print(
+                    "CONSUMER STOPPED: "
+                    "Telemetry was not persisted."
+                )
+                break
+
+            # --------------------------------------
+            # COMMIT KAFKA OFFSET
+            # --------------------------------------
+
+            if not commit_message(consumer, message):
+
+                print(
+                    "CONSUMER STOPPED: "
+                    "Database save succeeded, but Kafka "
+                    "offset commit was not confirmed."
+                )
+                print(
+                    "A replay may occur after restart. "
+                    "Database idempotency protects persisted data."
+                )
+                break
 
     except KeyboardInterrupt:
+
         print("\nStopping Athena consumer...")
 
     except KafkaException as error:
-        print(f"Kafka connection error: {error}")
+
+        print(f"Kafka connection/consumer error: {error}")
+
+    except Exception as error:
+
+        print(f"UNEXPECTED CONSUMER FAILURE: {error}")
 
     finally:
+
         consumer.close()
         print("Kafka consumer closed.")
 
 
 # ==================================================
-# 6. ENTRY POINT
+# 7. ENTRY POINT
 # ==================================================
 
 if __name__ == "__main__":

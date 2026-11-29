@@ -1,0 +1,6 @@
+{
+  "name": "Athena — Fleet Intelligence",
+  "description": "Enterprise automotive fleet telemetry, vehicle diagnostics, and alert lifecycle intelligence dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
