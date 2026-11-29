@@ -4,40 +4,23 @@ ATHENA is a vehicle health monitoring project developed for the Configure 2026 M
 
 The project processes vehicle telemetry and generates diagnostic insights, health scores, alerts, trend analysis, and risk summaries.
 
-## Project Architecture
+## Problem Statement
 
-```text
-Athena/
-|-- backend/
-|   |-- consumer.py
-|   |-- health_engine.py
-|   |-- history.py
-|   |-- anomaly_engine.py
-|   |-- alert_manager.py
-|   |-- health_score.py
-|   |-- trend_analyzer.py
-|   |-- predictive_risk_engine.py
-|   |-- athena_master_report.py
-|   |-- athena_interface.py
-|   |-- athena_quality_check.py
-|   |-- athena_pipeline.py
-|   |-- sample_telemetry.json
-|   |-- telemetry_history.json
-|   |-- test_athena.py
-|   |-- test_anomaly_failures.py
-|   |-- test_alert_failures.py
-|   `-- test_alert_lifecycle.py
-|-- dashboard/
-|   |-- app.py
-|   |-- athena_prototype_app.py
-|   `-- athena_prototype_backup.py
-|-- demo_reports/
-|-- docs/
-|   |-- ATHENA_BACKEND_GUIDE.md
-|   `-- README_ORIGINAL_TEAM.md
-|-- requirements.txt
-`-- README.md
-```
+Fleet operators need a reliable way to monitor vehicle conditions and identify potential issues using vehicle data.
+
+## Proposed Solution
+
+ATHENA processes simulated vehicle telemetry through a Condense/Kafka pipeline. Its Python backend evaluates sensor readings, calculates vehicle health scores, records readings and alert events in SQLite, and exposes the information through a REST API consumed by a React dashboard.
+
+## Key Features
+
+- Real-time vehicle telemetry monitoring
+- Vehicle condition monitoring and health scoring
+- Abnormal sensor reading detection
+- Alert generation and lifecycle tracking
+- Sensor data validation
+- Fleet overview and individual vehicle exploration
+- Historical telemetry visualisation
 
 ## Backend Capabilities
 
@@ -184,5 +167,168 @@ Here’s a cleaner, consistent layout for the tables in this conversation.
 | TC-01 | Normal operation | 85°C; 54.5 km/h; 13.6 V; 72% fuel; 2,150 RPM; no diagnostic codes | NORMAL |
 | TC-02 | High engine temperature | 99.5°C; 48 km/h; 13.4 V; 65% fuel; 2,900 RPM; no diagnostic codes | WARNING |
 | TC-03 | Critical temperature and cooling stress | 112°C; 12 km/h; 13.1 V; 58% fuel. Remaining fields aren’t shown in the excerpt. | CRITICAL |
+
+
+## System Architecture
+
+```text
+Simulated Vehicle Telemetry
+          |
+          v
+   Condense / Kafka
+          |
+          v
+   Python Kafka Consumer
+          |
+          v
+     Health Engine
+          |
+          v
+      SQLite DB
+          |
+          v
+      FastAPI REST API
+          |
+          v
+    React Dashboard
+```
+
+## Technologies Used
+
+- Python
+- FastAPI
+- Apache Kafka / Condense
+- SQLite
+- React
+- TypeScript
+- Vite
+- Git and GitHub
+
+## Installation
+
+### 1. Clone the repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd Athena
+```
+
+### 2. Set up the Python environment
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-dev.txt
+```
+
+### 3. Configure Kafka credentials
+
+Create your local environment file:
+
+```bash
+cp .env.example .env
+```
+
+Add your Kafka bootstrap server, username, and password to `.env`.
+
+Never commit this file or share its credentials.
+
+### 4. Install frontend dependencies
+
+```bash
+cd frontend
+npm ci
+cp .env.example .env.local
+```
+
+The frontend environment template uses:
+
+```text
+VITE_ATHENA_API_BASE_URL=http://127.0.0.1:8000
+```
+
+Return to the project root when required:
+
+```bash
+cd ..
+```
+
+## Running the Application
+
+Run the following components in separate terminal windows.
+
+### Terminal 1: Start the backend API
+
+```bash
+cd ~/Athena
+source .venv/bin/activate
+./.venv/bin/python backend/api.py
+```
+
+The API runs at `http://127.0.0.1:8000`.
+
+API documentation is available at `http://127.0.0.1:8000/docs`.
+
+### Terminal 2: Start the Kafka consumer
+
+```bash
+cd ~/Athena
+source .venv/bin/activate
+./.venv/bin/python backend/consumer.py
+```
+
+Ensure the Condense/Kafka telemetry source is configured and running.
+
+### Terminal 3: Start the frontend
+
+```bash
+cd ~/Athena/frontend
+npm run dev
+```
+
+Open the local URL displayed by Vite, normally `http://localhost:3000`.
+
+## Testing and Validation
+
+Run the automated backend tests:
+
+```bash
+cd ~/Athena
+./.venv/bin/python -m pytest -q
+```
+
+**Verified result during project validation:** 18 tests passed.
+
+Frontend TypeScript validation:
+
+```bash
+cd ~/Athena/frontend
+npm run lint
+```
+
+Production frontend build:
+
+```bash
+npm run build
+```
+
+## Known Limitations
+
+- Vehicle telemetry is simulated rather than collected from a real vehicle fleet.
+- Vehicle health scoring uses predefined rule-based thresholds; it is not a validated machine-learning prediction model.
+- Health scores indicate detected conditions and should not be interpreted as guaranteed predictions of vehicle failure.
+- The system depends on the availability of the configured Kafka/Condense telemetry pipeline.
+
+## Future Improvements
+
+- Improved telemetry validation
+- More advanced alert handling
+- Integration with real vehicle sensor systems
+- Additional monitoring and analytics capabilities
+
+## Team Contributions
+1. BS Athreya : Architecture, Condense & Integration
+2. Tapasya M : Dashboard, Visualisation & Backend
+3. Amrutalaxmi SG : Telemetry, Testing & Documentation 
 
 
