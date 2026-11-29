@@ -20,7 +20,11 @@ async function fetchJson<T>(path: string): Promise<T> {
   let response: Response;
 
   try {
-    response = await fetch(`${API_BASE_URL}${path}`);
+    response = await fetch(`${API_BASE_URL}${path}`, {
+      headers: {
+        "bypass-tunnel-reminder": "true",
+      },
+    });
   } catch {
     throw new Error(
       'Cannot reach the Athena backend. Check that the FastAPI server is running at the configured URL.'

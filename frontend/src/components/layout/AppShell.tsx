@@ -1,7 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import {
   Activity,
-  AlertTriangle,
   Bell,
   Gauge,
   LayoutGrid,
@@ -49,26 +48,11 @@ export function AppShell({
   newAlertCount,
   criticalVehicleCount,
   snapshotUtc,
-  isSampleData,
   isRefreshing,
   onRefresh,
   children,
 }: AppShellProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  const pageTitle =
-    activeTab === 'overview'
-      ? 'Athena Fleet'
-      : activeTab === 'explorer'
-      ? 'Vehicle Explorer'
-      : 'Alert Center';
-
-  const pageMeta =
-    activeTab === 'explorer' && selectedVehicleId
-      ? `${selectedVehicleId} · ${isSampleData ? 'Sample Data' : 'Live REST'}`
-      : `${isSampleData ? 'Sample Prototype Data' : 'Live REST API'} · ${formatUtcShortDateTime(
-          snapshotUtc
-        )}`;
 
   const handleNavClick = (tab: NavigationTab) => {
     onSelectTab(tab);
@@ -76,151 +60,183 @@ export function AppShell({
   };
 
   return (
-    <div className="min-h-screen bg-[#F4F6FA] text-[#0D1014] flex">
-      {/* Floating Obsidian Left Icon Rail (Desktop) */}
-      <aside
-        aria-label="Primary icon navigation"
-        className="hidden lg:flex lg:flex-col lg:items-center lg:justify-between fixed left-3.5 top-3.5 bottom-3.5 w-[66px] bg-[#0D1014] rounded-[24px] py-3.5 px-2.5 shadow-[0_18px_40px_-14px_rgba(13,16,20,0.45)] z-30"
-      >
-        <div className="flex flex-col items-center gap-3 w-full">
-          {/* White Logo Mark Square */}
-          <button
-            type="button"
-            onClick={() => handleNavClick('overview')}
-            title="Athena — Fleet Overview"
-            aria-label="Athena Home"
-            className="w-11 h-11 rounded-[14px] bg-white flex items-center justify-center shadow-xs hover:scale-[1.03] transition-transform cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3361FF]"
-          >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 20 20"
-              fill="none"
-              aria-hidden="true"
-            >
-              <circle cx="10" cy="4.2" r="2.2" fill="#EF4444" />
-              <circle cx="10" cy="10" r="2.2" fill="#F59E0B" />
-              <circle cx="10" cy="15.8" r="2.2" fill="#10B981" />
-              <path
-                d="M4.2 15.8L7 4.2M15.8 15.8L13 4.2"
-                stroke="#0D1014"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                opacity="0.22"
-              />
-            </svg>
-          </button>
+    <div className="min-h-screen bg-[#090A0C] text-[#F4F5F7] flex flex-col">
+      {/* Sticky Top Navigation Header */}
+      <header className="sticky top-0 z-30 bg-[#090A0C]/90 backdrop-blur-md border-b border-white/[0.08]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+          {/* Brand Identity + Primary Navigation */}
+          <div className="flex items-center gap-6 min-w-0">
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(true)}
+                aria-label="Open navigation menu"
+                className="md:hidden p-2 -ml-2 rounded-lg border border-white/[0.08] bg-[#111317] text-[#F4F5F7] hover:bg-[#16191F] cursor-pointer"
+              >
+                <Menu className="w-4 h-4" />
+              </button>
 
-          {/* Primary 3 Views */}
-          <nav className="flex flex-col items-center gap-2 pt-2 w-full">
-            {NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
-              const isActive = activeTab === item.id;
-              return (
-                <div key={item.id} className="relative group flex items-center">
-                  <button
-                    type="button"
-                    onClick={() => handleNavClick(item.id)}
-                    aria-label={item.label}
-                    aria-current={isActive ? 'page' : undefined}
-                    className={`w-11 h-11 rounded-[14px] flex items-center justify-center transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3361FF] ${
-                      isActive
-                        ? 'bg-[#3361FF] text-white shadow-[0_8px_20px_-4px_rgba(51,97,255,0.65)]'
-                        : 'text-[#7A869A] hover:text-white hover:bg-[#1A2029]'
-                    }`}
+              <button
+                type="button"
+                onClick={() => handleNavClick('overview')}
+                className="flex items-center gap-2.5 text-left group cursor-pointer focus-visible:outline-none"
+              >
+                <span className="w-7 h-7 rounded-lg bg-[#16191F] border border-white/[0.12] flex items-center justify-center group-hover:border-white/[0.22] transition-colors">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
                   >
-                    <Icon className="w-[19px] h-[19px]" aria-hidden="true" />
-                  </button>
-                  {/* Hover Tooltip */}
-                  <span className="pointer-events-none opacity-0 group-hover:opacity-100 translate-x-1 group-hover:translate-x-2 transition-all duration-150 absolute left-full ml-2 px-2.5 py-1.5 rounded-lg bg-[#0D1014] text-white text-xs font-medium whitespace-nowrap shadow-lg z-50">
-                    {item.label}
-                    {item.id === 'alerts' && newAlertCount > 0 ? ` (${newAlertCount})` : ''}
+                    <path
+                      d="M8 2L13.5 13.5H10.8L8 7.4L5.2 13.5H2.5L8 2Z"
+                      fill="#F4F5F7"
+                    />
+                    <circle cx="8" cy="12.2" r="1.4" fill="#3B82F6" />
+                  </svg>
+                </span>
+                <div className="flex items-baseline gap-2">
+                  <span className="font-[var(--font-display)] text-[15px] font-bold tracking-[0.14em] text-[#F4F5F7]">
+                    ATHENA
+                  </span>
+                  <span className="hidden xl:inline text-[11px] font-mono text-[#5A6475]">
+                    FLEET INTELLIGENCE
                   </span>
                 </div>
-              );
-            })}
-          </nav>
-
-          {/* Subtle Divider matching reference rail */}
-          <div className="w-7 h-px bg-[#1E242E] my-1" aria-hidden="true" />
-
-          {/* Secondary Quick Operational Shortcuts */}
-          <div className="flex flex-col items-center gap-2 w-full">
-            <div className="relative group flex items-center">
-              <button
-                type="button"
-                onClick={onJumpToCriticalVehicle}
-                aria-label={`Inspect critical unit ${topCriticalVehicleId ?? ''}`}
-                className="w-11 h-11 rounded-[14px] flex items-center justify-center text-[#7A869A] hover:text-[#F87171] hover:bg-[#1A2029] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3361FF]"
-              >
-                <Activity className="w-[18px] h-[18px]" aria-hidden="true" />
               </button>
-              <span className="pointer-events-none opacity-0 group-hover:opacity-100 translate-x-1 group-hover:translate-x-2 transition-all duration-150 absolute left-full ml-2 px-2.5 py-1.5 rounded-lg bg-[#0D1014] text-white text-xs font-medium whitespace-nowrap shadow-lg z-50">
-                Inspect Critical Unit {topCriticalVehicleId ? `(${topCriticalVehicleId})` : ''}
-              </span>
             </div>
 
-            <div className="relative group flex items-center">
+            <div className="hidden md:block h-4 w-px bg-white/[0.08]" aria-hidden="true" />
+
+            {/* Segmented Section Switcher */}
+            <nav
+              aria-label="Primary sections"
+              className="hidden md:flex items-center p-1 rounded-xl bg-[#111317] border border-white/[0.07]"
+            >
+              {NAV_ITEMS.map((item) => {
+                const Icon = item.icon;
+                const isActive = activeTab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleNavClick(item.id)}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all duration-150 whitespace-nowrap cursor-pointer ${
+                      isActive
+                        ? 'bg-[#1D2129] text-[#F4F5F7] shadow-xs border border-white/[0.08]'
+                        : 'text-[#8A94A6] hover:text-[#F4F5F7] border border-transparent'
+                    }`}
+                  >
+                    <Icon
+                      className={`w-3.5 h-3.5 ${
+                        isActive ? 'text-[#3B82F6]' : 'text-[#5A6475]'
+                      }`}
+                      aria-hidden="true"
+                    />
+                    <span>{item.label}</span>
+                    {item.id === 'alerts' && newAlertCount > 0 && (
+                      <span
+                        className={`ml-0.5 px-1.5 py-0.2 rounded-full font-mono text-[10px] tabular-nums ${
+                          isActive
+                            ? 'bg-[#EF4444]/20 text-[#FCA5A5]'
+                            : 'bg-white/[0.06] text-[#8A94A6]'
+                        }`}
+                      >
+                        {newAlertCount}
+                      </span>
+                    )}
+                    {item.id === 'explorer' && selectedVehicleId && isActive && (
+                      <span className="font-mono text-[10px] text-[#8A94A6] pl-0.5">
+                        · {selectedVehicleId}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </nav>
+          </div>
+
+          {/* Right Status & Controls */}
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            {/* Critical Quick-Jump Pill */}
+            {criticalVehicleCount > 0 && (
               <button
                 type="button"
-                onClick={onJumpToCriticalAlerts}
-                aria-label="Open critical alerts"
-                className="w-11 h-11 rounded-[14px] flex items-center justify-center text-[#7A869A] hover:text-[#FBBF24] hover:bg-[#1A2029] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3361FF]"
+                onClick={
+                  activeTab === 'alerts'
+                    ? onJumpToCriticalVehicle
+                    : onJumpToCriticalAlerts
+                }
+                title={
+                  topCriticalVehicleId
+                    ? `Priority unit: ${topCriticalVehicleId}`
+                    : 'View critical alerts'
+                }
+                className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#EF4444]/10 border border-[#EF4444]/25 text-xs font-medium text-[#FCA5A5] hover:bg-[#EF4444]/15 transition-colors cursor-pointer"
               >
-                <ShieldAlert className="w-[18px] h-[18px]" aria-hidden="true" />
+                <ShieldAlert className="w-3.5 h-3.5 text-[#EF4444]" aria-hidden="true" />
+                <span className="font-mono tabular-nums">
+                  {criticalVehicleCount} Critical
+                </span>
               </button>
-              <span className="pointer-events-none opacity-0 group-hover:opacity-100 translate-x-1 group-hover:translate-x-2 transition-all duration-150 absolute left-full ml-2 px-2.5 py-1.5 rounded-lg bg-[#0D1014] text-white text-xs font-medium whitespace-nowrap shadow-lg z-50">
-                Active Fault Alerts ({criticalVehicleCount} crit units)
+            )}
+
+            {/* Live Stream Sync Status */}
+            <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#111317] border border-white/[0.06] text-xs font-mono text-[#8A94A6]">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-60" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#10B981]" />
               </span>
+              <span className="text-[#D1D5DB]">SYNC</span>
+              <span className="text-[#5A6475]">·</span>
+              <span className="tabular-nums">{formatUtcShortDateTime(snapshotUtc)}</span>
             </div>
+
+            {/* Manual Refresh Button */}
+            <button
+              type="button"
+              onClick={onRefresh}
+              disabled={isRefreshing}
+              aria-label="Refresh telemetry"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#16191F] hover:bg-[#1E222B] border border-white/[0.1] hover:border-white/[0.18] text-xs font-medium text-[#F4F5F7] disabled:opacity-50 transition-all duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
+            >
+              <RefreshCw
+                className={`w-3.5 h-3.5 text-[#8A94A6] ${
+                  isRefreshing ? 'animate-spin text-[#3B82F6]' : ''
+                }`}
+                aria-hidden="true"
+              />
+              <span>Refresh</span>
+            </button>
           </div>
         </div>
-
-        {/* Bottom Rail Utility Action Button */}
-        <div className="relative group flex items-center">
-          <button
-            type="button"
-            onClick={onRefresh}
-            disabled={isRefreshing}
-            aria-label="Refresh telemetry snapshot"
-            className="w-11 h-11 rounded-[14px] bg-[#1B2028] hover:bg-[#252C37] text-white flex items-center justify-center transition-colors disabled:opacity-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3361FF]"
-          >
-            <RefreshCw
-              className={`w-[17px] h-[17px] ${isRefreshing ? 'animate-spin' : ''}`}
-              aria-hidden="true"
-            />
-          </button>
-          <span className="pointer-events-none opacity-0 group-hover:opacity-100 translate-x-1 group-hover:translate-x-2 transition-all duration-150 absolute left-full ml-2 px-2.5 py-1.5 rounded-lg bg-[#0D1014] text-white text-xs font-medium whitespace-nowrap shadow-lg z-50">
-            Refresh Snapshot
-          </span>
-        </div>
-      </aside>
+      </header>
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
+        <div className="fixed inset-0 z-50 md:hidden flex">
           <div
-            className="fixed inset-0 bg-[#0D1014]/55 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/70 backdrop-blur-xs"
             onClick={() => setMobileMenuOpen(false)}
             aria-hidden="true"
           />
-          <div className="relative w-64 max-w-[82vw] bg-[#0D1014] text-white flex flex-col h-full z-10 p-4 rounded-r-[24px]">
-            <div className="flex items-center justify-between pb-4 border-b border-[#1E242E]">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center">
-                  <AlertTriangle className="w-4 h-4 text-[#0D1014]" aria-hidden="true" />
-                </div>
-                <span className="font-[var(--font-display)] text-base font-bold">Athena</span>
-              </div>
+          <div className="relative w-72 max-w-[82vw] bg-[#111317] border-r border-white/[0.08] text-[#F4F5F7] flex flex-col h-full z-10 p-5">
+            <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">
+              <span className="font-[var(--font-display)] text-sm font-bold tracking-[0.14em]">
+                ATHENA
+              </span>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
-                aria-label="Close navigation"
-                className="p-2 text-[#7A869A] hover:text-white cursor-pointer"
+                aria-label="Close menu"
+                className="p-1.5 rounded-lg text-[#8A94A6] hover:text-white hover:bg-white/[0.06] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
+
             <nav className="flex-1 py-4 space-y-1.5" aria-label="Mobile navigation">
               {NAV_ITEMS.map((item) => {
                 const Icon = item.icon;
@@ -230,97 +246,43 @@ export function AppShell({
                     key={item.id}
                     type="button"
                     onClick={() => handleNavClick(item.id)}
-                    className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                    className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
                       isActive
-                        ? 'bg-[#3361FF] text-white'
-                        : 'text-[#8B9BB4] hover:text-white hover:bg-[#1A2029]'
+                        ? 'bg-[#1D2129] text-white border border-white/[0.08]'
+                        : 'text-[#8A94A6] hover:text-white hover:bg-white/[0.04]'
                     }`}
                   >
                     <span className="flex items-center gap-2.5">
-                      <Icon className="w-4 h-4" aria-hidden="true" />
+                      <Icon className="w-4 h-4 text-[#3B82F6]" aria-hidden="true" />
                       <span>{item.label}</span>
                     </span>
                     {item.id === 'alerts' && newAlertCount > 0 && (
-                      <span className="font-mono text-xs">{newAlertCount}</span>
+                      <span className="font-mono text-[11px] px-2 py-0.5 rounded-full bg-[#EF4444]/15 text-[#FCA5A5]">
+                        {newAlertCount}
+                      </span>
                     )}
                   </button>
                 );
               })}
             </nav>
-            <div className="pt-4 border-t border-[#1E242E] text-xs text-[#8B9BB4]">
-              {isSampleData ? 'Static sample dataset (prototype)' : 'Python REST API'}
+
+            <div className="pt-4 border-t border-white/[0.08] space-y-2 text-xs text-[#8A94A6]">
+              <div className="flex items-center gap-2 font-mono">
+                <Activity className="w-3.5 h-3.5 text-[#10B981]" />
+                <span>FastAPI Live Stream</span>
+              </div>
+              <div className="font-mono text-[11px] text-[#5A6475]">
+                {formatUtcShortDateTime(snapshotUtc)}
+              </div>
             </div>
           </div>
         </div>
       )}
 
-      {/* Main Content Viewport */}
-      <div className="flex-1 flex flex-col min-w-0 lg:pl-[92px]">
-        {/* Airy Top Header inspired directly by the reference screenshots */}
-        <header className="px-5 lg:px-8 pt-5 pb-3 flex items-center justify-between gap-4 max-w-[1480px] w-full mx-auto">
-          <div className="flex items-center gap-3 min-w-0">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              aria-label="Open navigation menu"
-              className="lg:hidden p-2 -ml-1 rounded-xl bg-white border border-[#E8ECF2] text-[#0D1014] cursor-pointer"
-            >
-              <Menu className="w-5 h-5" />
-            </button>
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 min-w-0">
-              <h1 className="text-[22px] sm:text-[25px] font-bold tracking-tight text-[#0D1014] whitespace-nowrap">
-                {pageTitle}
-              </h1>
-              <span className="hidden sm:inline text-xs font-mono text-[#64748B] truncate">
-                · {pageMeta}
-              </span>
-            </div>
-          </div>
-
-          {/* Right Zone: Clean single-line text nav links + 1 Royal Blue CTA */}
-          <div className="flex items-center gap-5 shrink-0">
-            <nav
-              aria-label="Section switcher"
-              className="hidden md:flex items-center gap-5 text-sm font-medium"
-            >
-              {NAV_ITEMS.map((item) => {
-                const isActive = activeTab === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => handleNavClick(item.id)}
-                    className={`transition-colors whitespace-nowrap shrink-0 cursor-pointer pb-0.5 border-b-2 ${
-                      isActive
-                        ? 'text-[#0D1014] border-[#3361FF]'
-                        : 'text-[#64748B] border-transparent hover:text-[#0D1014]'
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                );
-              })}
-            </nav>
-
-            <button
-              type="button"
-              onClick={onRefresh}
-              disabled={isRefreshing}
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-medium text-white bg-[#3361FF] hover:bg-[#2550E6] disabled:opacity-60 rounded-full shadow-[0_8px_20px_-6px_rgba(51,97,255,0.55)] transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#3361FF]"
-            >
-              <RefreshCw
-                className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`}
-                aria-hidden="true"
-              />
-              <span>Refresh Telemetry</span>
-            </button>
-          </div>
-        </header>
-
-        <main className="flex-1 px-5 lg:px-8 pb-10 pt-2 max-w-[1480px] w-full mx-auto">
-          {children}
-        </main>
-      </div>
+      {/* Main Content Area */}
+      <main className="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        {children}
+      </main>
     </div>
   );
 }

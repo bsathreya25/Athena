@@ -5,27 +5,27 @@
   --font-sans: "Public Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-athena-canvas: #F4F6FA;
-  --color-athena-surface: #FFFFFF;
-  --color-athena-obsidian: #0E1116;
-  --color-athena-obsidian-elevated: #171C24;
-  --color-athena-border: #E8ECF2;
-  --color-athena-divider: #EEF2F6;
-  --color-athena-ink: #0D1014;
-  --color-athena-muted: #64748B;
-  --color-athena-subtle: #94A3B8;
-  --color-athena-royal: #3361FF;
+  --color-athena-canvas: #090A0C;
+  --color-athena-surface: #111317;
+  --color-athena-elevated: #16191F;
+  --color-athena-border: rgba(255, 255, 255, 0.08);
+  --color-athena-ink: #F4F5F7;
+  --color-athena-muted: #8A94A6;
+  --color-athena-subtle: #5A6475;
+  --color-athena-accent: #3B82F6;
   --color-athena-emerald: #10B981;
-  --color-athena-amber: #D97706;
-  --color-athena-crimson: #DC2626;
+  --color-athena-amber: #F59E0B;
+  --color-athena-crimson: #EF4444;
 }
 
 @layer base {
   html,
   body {
-    background-color: #F4F6FA;
-    color: #0D1014;
+    background-color: #090A0C;
+    color: #F4F5F7;
     font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1,
@@ -41,24 +41,21 @@
   font-variant-numeric: tabular-nums;
 }
 
-.bento-card {
-  background-color: #FFFFFF;
-  border: 1px solid #E8ECF2;
-  border-radius: 22px;
-  box-shadow: 0 6px 24px -12px rgba(15, 23, 42, 0.06);
+.surface-panel {
+  background-color: #111317;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
 }
 
-.bento-obsidian {
-  background-color: #0E1116;
-  border: 1px solid #1E242E;
-  border-radius: 22px;
-  box-shadow: 0 14px 32px -16px rgba(13, 16, 20, 0.35);
+.surface-elevated {
+  background-color: #16191F;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
 }
 
-/* Crisp light scrollbars */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -66,12 +63,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: rgba(255, 255, 255, 0.14);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
+  background: rgba(255, 255, 255, 0.24);
 }
 
 @media (prefers-reduced-motion: reduce) {
