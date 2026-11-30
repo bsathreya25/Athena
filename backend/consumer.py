@@ -38,10 +38,10 @@ vehicle_states = {}
 
 def load_environment():
 
+    # Local development may use .env.
+    # Hosted deployments receive variables from the platform.
     if not ENV_FILE.exists():
-        raise FileNotFoundError(
-            f"Environment file not found: {ENV_FILE}"
-        )
+        return
 
     for raw_line in ENV_FILE.read_text().splitlines():
 

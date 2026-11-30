@@ -1,6 +1,7 @@
 import json
 import sqlite3
 import hashlib
+import os
 
 from pathlib import Path
 from datetime import datetime, timezone
@@ -12,8 +13,8 @@ from contextlib import contextmanager
 # ==================================================
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = PROJECT_ROOT / "data"
-DB_PATH = DATA_DIR / "athena.db"
+DB_PATH = Path(os.getenv("ATHENA_DB_PATH", str(PROJECT_ROOT / "data" / "athena.db")))
+DATA_DIR = DB_PATH.parent
 
 
 # ==================================================
@@ -25,7 +26,8 @@ def get_connection():
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
 
-    connection = sqlite3.connect(DB_PATH)
+    connection = sqlite3.connect(DB_PATH, timeout=30)
+    connection.execute("PRAGMA busy_timeout = 30000")
 
     try:
         yield connection
@@ -65,6 +67,7 @@ def initialize_database():
 
     with get_connection() as connection:
 
+        connection.execute("PRAGMA journal_mode = WAL")
         cursor = connection.cursor()
 
         cursor.execute("""

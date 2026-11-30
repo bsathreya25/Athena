@@ -1,5 +1,6 @@
 import json
 import sqlite3
+import os
 from pathlib import Path
 from typing import Optional
 
@@ -8,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 
 ROOT = Path(__file__).resolve().parent.parent
-DB = ROOT / "data" / "athena.db"
+DB = Path(os.getenv("ATHENA_DB_PATH", str(ROOT / "data" / "athena.db")))
 
 app = FastAPI(
     title="ATHENA API",
@@ -45,8 +46,9 @@ def get_db():
         con = sqlite3.connect(
             f"file:{DB}?mode=ro",
             uri=True,
-            timeout=5,
+            timeout=30,
         )
+        con.execute("PRAGMA busy_timeout = 30000")
         con.row_factory = sqlite3.Row
         return con
     except sqlite3.Error as exc:
